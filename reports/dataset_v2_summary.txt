@@ -1,0 +1,41 @@
+=== CAREGESTURE V2 DATASET PREPARATION SUMMARY ===
+Source CSV: C:\Users\hp\CareGesture\dataset\caregesture_v2_raw.csv
+Total clean rows: 861
+Train rows (original): 689 (80.0%)
+Train rows (with train-only flip aug): 1378
+Test rows (original, never augmented): 172 (20.0%)
+Model feature count: 101 (63 normalized coords + 38 geometric)
+
+--- NORMALIZATION & LEAKAGE CHECKS ---
+Max |wrist error| (nx0, ny0, nz0): 0.00e+00
+Normalized 2D max radius per hand: min=1.000000, max=1.000000
+All normalized coord range: [-1.7403, 1.0000]
+User ID overlap (train vs test): 0
+User ID overlap (train_aug vs test): 0
+File overlap (train vs test): 0
+Unique user_ids: train=596, test=149
+Augmented rows in test_v2.csv: 0
+
+--- FINE-GRAINED LABEL DISTRIBUTION ---
+            train  train_aug  test
+label                             
+palm           80        160    20
+stop           79        158    20
+call           77        154    20
+like           76        152    19
+dislike        77        154    19
+fist           72        144    17
+three          77        154    19
+three2         80        160    20
+no_gesture     71        142    18
+
+--- MAPPED MEANING DISTRIBUTION ---
+                train  train_aug  test
+meaning                               
+call_caregiver     77        154    20
+comfort            76        152    19
+discomfort         77        154    19
+food               72        144    17
+help              159        318    40
+neutral            71        142    18
+water             157        314    39

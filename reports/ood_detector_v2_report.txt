@@ -1,0 +1,58 @@
+=== CAREGESTURE V2 DISTANCE-BASED OOD DETECTOR REPORT ===
+Standalone detector saved to: C:\Users\hp\CareGesture\models\caregesture_v2_ood.pkl
+Existing v2 model untouched:  C:\Users\hp\CareGesture\models\caregesture_v2_best.pkl
+Selected method (by AUROC on hard OOD): geom38_class_knn_cosine
+Calibration: per-class OOF percentiles from 5-fold StratifiedGroupKFold on train_v2.csv
+Default saved percentile: P95
+AUROC (all test vs all OOD): 0.9677
+AUROC (active test vs hard >=60% OOD false alerts): 0.9912
+
+--- BASELINE (CONFIDENCE >= 60% ONLY, NO DISTANCE OOD) ---
+Confidence-only AUROC (all): 0.6448
+Active ID test correct kept: 98.1%
+Unused HaGRID OOD rejected:  37.2% | False alerts: 62.8% (n=261)
+
+--- WINNER PER-CLASS THRESHOLDS (OOF P95) ---
+  call       : 0.2700
+  dislike    : 0.3021
+  fist       : 0.2248
+  like       : 0.2071
+  no_gesture : 0.4115
+  palm       : 0.0535
+  stop       : 0.0586
+  three      : 0.1274
+  three2     : 0.1039
+
+--- WINNER TRADE-OFF ACROSS OOF PERCENTILES ---
+P95: ID kept=96.8% | NeutFPR=0.0% | OOD rej=96.2% (four=73.0%)
+P97: ID kept=96.8% | NeutFPR=0.0% | OOD rej=86.6% (four=5.4%)
+P99: ID kept=98.0% | NeutFPR=0.0% | OOD rej=85.8% (four=0.0%)
+
+--- PER-MEANING ID TEST RETENTION (geom38_class_knn_cosine, OOF P95) ---
+  call_caregiver : 19/20 ( 95.0%) kept |  0 rejected as UNCERTAIN
+  comfort        : 19/19 (100.0%) kept |  0 rejected as UNCERTAIN
+  discomfort     : 18/19 ( 94.7%) kept |  0 rejected as UNCERTAIN
+  food           : 16/17 ( 94.1%) kept |  1 rejected as UNCERTAIN
+  help           : 38/40 ( 95.0%) kept |  2 rejected as UNCERTAIN
+  neutral        : 18/18 (100.0%) safely non-alerting (FPR=0.0%)
+  water          : 39/39 (100.0%) kept |  0 rejected as UNCERTAIN
+
+--- PER-CLASS OOD REJECTION (geom38_class_knn_cosine, OOF P95) ---
+  one    : n=40 | rejected=100.0% (neut= 1, lowconf=21, ood=18) | false_alert= 0 {}
+  four   : n=37 | rejected= 73.0% (neut= 0, lowconf= 0, ood=27) | false_alert=10 {'water': 10}
+  peace  : n=36 | rejected=100.0% (neut= 0, lowconf= 0, ood=36) | false_alert= 0 {}
+  ok     : n=40 | rejected=100.0% (neut= 1, lowconf= 0, ood=39) | false_alert= 0 {}
+  rock   : n=39 | rejected=100.0% (neut= 2, lowconf= 6, ood=31) | false_alert= 0 {}
+  point  : n=30 | rejected=100.0% (neut=30, lowconf= 0, ood= 0) | false_alert= 0 {}
+  mute   : n=39 | rejected=100.0% (neut=36, lowconf= 0, ood= 3) | false_alert= 0 {}
+
+--- PER-CLASS OOD REJECTION (geom38_class_knn_cosine, OOF P97) ---
+  one    : n=40 | rejected=100.0% (neut= 1, lowconf=21, ood=18) | false_alert= 0 {}
+  four   : n=37 | rejected=  5.4% (neut= 0, lowconf= 0, ood= 2) | false_alert=35 {'water': 35}
+  peace  : n=36 | rejected=100.0% (neut= 0, lowconf= 0, ood=36) | false_alert= 0 {}
+  ok     : n=40 | rejected=100.0% (neut= 1, lowconf= 0, ood=39) | false_alert= 0 {}
+  rock   : n=39 | rejected=100.0% (neut= 2, lowconf= 6, ood=31) | false_alert= 0 {}
+  point  : n=30 | rejected=100.0% (neut=30, lowconf= 0, ood= 0) | false_alert= 0 {}
+  mute   : n=39 | rejected=100.0% (neut=36, lowconf= 0, ood= 3) | false_alert= 0 {}
+
+DISCLAIMER: Trained and evaluated on public HaGRID photos only. NOT safe or validated for clinical use.

@@ -1,0 +1,85 @@
+=== CAREGESTURE V2 STAGE 2 EVALUATION REPORT ===
+Validation: 5-fold StratifiedGroupKFold (grouped by user_id), flip augmentation inside train folds only.
+Selected Winner (by CV macro-F1): RBF-SVM
+Selected Feature Set: norm_plus_geom_101 (101 features)
+Best Params: {"clf__gamma": 0.005, "clf__class_weight": "balanced", "clf__C": 10.0}
+
+--- MEAN PERFORMANCE BY FEATURE SET (4 BASELINE MODELS) ---
+                    cv_fine_macro_f1  test_fine_acc  test_meaning_acc
+feature_set                                                          
+norm_63                       0.9449         0.9433            0.9593
+norm_plus_geom_101            0.9755         0.9694            0.9811
+raw_63                        0.8136         0.8270            0.8532
+
+--- WINNER CV RESULTS (UNTOUCHED UNAUGMENTED VAL FOLDS) ---
+CV Fine-Grained Accuracy:     0.9796 (+/- 0.0134)
+CV Fine-Grained Balanced Acc: 0.9793
+CV Fine-Grained Macro-F1:     0.9793 (+/- 0.0138)
+
+--- HELD-OUT SUBJECT-DISJOINT TEST SET (test_v2.csv, 172 images, 149 unseen users) ---
+Fine-Grained Accuracy:       0.9767
+Fine-Grained Balanced Acc:   0.9765
+Fine-Grained Macro-F1:       0.9767
+Mapped Meaning Accuracy:     0.9826
+Mapped Meaning Balanced Acc: 0.9769
+Mapped Meaning Macro-F1:     0.9789
+Neutral FPR (raw argmax):    0.0000
+Neutral FPR (at >=60% conf): 0.0000
+
+--- TRAIN-ONLY FLIP AUGMENTATION ABLATION (WINNER PARAMS) ---
+No flip aug:   CV F1=0.9778 | Test Fine=0.9651 | Test Meaning=0.9767
+With flip aug: CV F1=0.9793 | Test Fine=0.9767 | Test Meaning=0.9826
+
+--- FINE-GRAINED HAGRID CLASSIFICATION REPORT ---
+              precision    recall  f1-score   support
+
+        palm       0.95      1.00      0.98        20
+        stop       0.95      0.95      0.95        20
+        call       1.00      0.95      0.97        20
+        like       0.95      1.00      0.97        19
+     dislike       1.00      0.95      0.97        19
+        fist       1.00      0.94      0.97        17
+       three       1.00      1.00      1.00        19
+      three2       1.00      1.00      1.00        20
+  no_gesture       0.95      1.00      0.97        18
+
+    accuracy                           0.98       172
+   macro avg       0.98      0.98      0.98       172
+weighted avg       0.98      0.98      0.98       172
+
+--- MAPPED CAREGESTURE REQUEST CLASSIFICATION REPORT ---
+                precision    recall  f1-score   support
+
+          help       0.98      1.00      0.99        40
+call_caregiver       1.00      0.95      0.97        20
+       comfort       0.95      1.00      0.97        19
+    discomfort       1.00      0.95      0.97        19
+          food       1.00      0.94      0.97        17
+         water       1.00      1.00      1.00        39
+       neutral       0.95      1.00      0.97        18
+
+      accuracy                           0.98       172
+     macro avg       0.98      0.98      0.98       172
+  weighted avg       0.98      0.98      0.98       172
+
+--- OOD REJECTION TEST (UNUSED HAGRID CLASSES) ---
+Unused HaGRID classes tested: 7 (99 extracted hands)
+Overall rejection rate (neutral OR <60% conf): 0.3737 (37/99)
+  - Rejected as neutral:         27/99 (27.3%)
+  - Rejected as low-conf (<60%): 10/99 (10.1%)
+  - False alerts (active req):   62/99 (62.6%)
+
+Per unused class:
+  peace   : n=14 | rejected=  0.0% (neutral=0, lowconf=0) | false_alert=14 {'water': 14}
+  point   : n=11 | rejected=100.0% (neutral=11, lowconf=0) | false_alert= 0 {}
+  one     : n=15 | rejected= 53.3% (neutral=1, lowconf=7) | false_alert= 7 {'food': 7}
+  four    : n=14 | rejected=  0.0% (neutral=0, lowconf=0) | false_alert=14 {'water': 14}
+  rock    : n=15 | rejected= 26.7% (neutral=1, lowconf=3) | false_alert=11 {'food': 11}
+  mute    : n=15 | rejected= 86.7% (neutral=13, lowconf=0) | false_alert= 2 {'food': 2}
+  ok      : n=15 | rejected=  6.7% (neutral=1, lowconf=0) | false_alert=14 {'help': 13, 'water': 1}
+
+--- BACKUP V1 BASELINES (NOTE: DIFFERENT 6-CLASS RANDOM SPLIT) ---
+  caregesture_rf.pkl    : acc=0.6729 | bal_acc=0.6745 | macro_f1=0.6761 (6 classes, raw coords, random split)
+  caregesture_best.pkl  : acc=0.6636 | bal_acc=0.6662 | macro_f1=0.6663 (6 classes, raw coords, random split)
+
+DISCLAIMER: Trained on public HaGRID webcam photos only. NOT validated for clinical or safety-critical patient care.

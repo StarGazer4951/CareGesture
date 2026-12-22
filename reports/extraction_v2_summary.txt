@@ -1,0 +1,56 @@
+=== CAREGESTURE V2 EXTRACTION SUMMARY ===
+Output CSV: C:\Users\hp\CareGesture\dataset\caregesture_v2_raw.csv
+Total images scanned: 900
+Successful extractions: 861 (95.7%)
+Failed / skipped: 39 (4.3%)
+Unique user_ids: 745
+Multi-hand source images extracted: 211
+NaN values in feature columns: 0
+
+--- PER-CLASS (FINE-GRAINED) COUNTS ---
+label
+palm          100
+stop           99
+call           97
+like           95
+dislike        96
+fist           89
+three          96
+three2        100
+no_gesture     89
+
+--- PER-MEANING COUNTS ---
+meaning
+help              199
+water             196
+call_caregiver     97
+discomfort         96
+comfort            95
+food               89
+neutral            89
+
+--- CROP STRATEGY BREAKDOWN ---
+crop_strategy
+crop_35    834
+crop_60     27
+
+--- HANDEDNESS BREAKDOWN ---
+handedness
+Right    455
+Left     406
+
+--- FAILURE REASONS ---
+reason
+no_hand_in_target_bbox    30
+missing_annotation         9
+
+--- FAILURES BY CLASS & REASON ---
+reason      missing_annotation  no_hand_in_target_bbox
+label                                                 
+call                         0                       3
+dislike                      0                       4
+fist                         0                      11
+like                         0                       5
+no_gesture                   9                       2
+stop                         0                       1
+three                        0                       4
