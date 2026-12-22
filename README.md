@@ -87,8 +87,8 @@ flowchart LR
     A["Patient Hand Gesture"] --> B["Laptop Webcam<br/>(OpenCV)"]
     B --> C["MediaPipe HandLandmarker<br/>(21 3D landmarks, unflipped)"]
     C --> D["feature_utils.py<br/>(101D normalized + geom features)"]
-    D --> E["RBF-SVM Classifier<br/>(caregesture_v2_best.pkl)"]
-    D --> F["OOD Detector<br/>(caregesture_v2_ood.pkl)"]
+    D --> E["RBF-SVM Classifier<br/>(models/caregesture_v2_best.pkl)"]
+    D --> F["OOD Detector<br/>(models/caregesture_v2_ood.pkl)"]
     E --> G["Stability Gate<br/>(10-frame vote, >=60% conf,<br/>OOF P95 OOD, 0.5s hold)"]
     F --> G
     G -->|"Confirmed request<br/>(8s cooldown)"| H["SQLite (WAL)<br/>data/caregesture_requests.db"]
@@ -190,7 +190,7 @@ CareGesture/
 │   └── landmark_test.py            # Standalone 63-feature order diagnostic
 ├── hand_landmarker.task            # Pre-trained MediaPipe model asset
 ├── requirements.txt                # Pinned Python package snapshot
-├── .gitignore                      # Currently empty (populate before pushing to GitHub)
+├── .gitignore                      # Excludes .venv, dataset/, runtime DB, heartbeat, v1 models & secrets
 └── README.md                       # This file
 ```
 
@@ -436,7 +436,7 @@ cd C:\Users\hp\CareGesture
 - Add `four` and additional active unused HaGRID classes as negative/reject examples to close the remaining `four → water` gap.
 - Add HTTPS + PWA/Service Worker support for true mobile push notifications and role-based caregiver login.
 - Support multi-patient rooms (patient ID / bed number) and configurable custom gesture-to-request profiles.
-- Add automated unit/CI tests and populate `.gitignore` before publishing the repository.
+- Add automated unit/CI tests for the feature extraction, OOD detector, and SQLite helpers.
 
 ---
 
