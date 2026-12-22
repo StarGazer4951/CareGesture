@@ -1,0 +1,50 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Local runtime database and detector heartbeat (never publish live patient data)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/webcam_status.json
+data/*.tmp
+
+# HaGRID dataset images, annotations, and generated CSV files (~393 MB)
+dataset/
+
+# Legacy v1 backup models (~15.4 MB; active v2 models stay tracked)
+models/caregesture_rf.pkl
+models/caregesture_best.pkl
+
+# Optional: uncomment to exclude the 7.46 MB MediaPipe asset and link download instead
+# hand_landmarker.task
+
+# Environment variables, secrets, and local configs
+.env
+.env.*
+*.pem
+*.key
+secrets.toml
+.streamlit/secrets.toml
+
+# Temporary files, logs, notebooks, and OS/IDE artifacts
+*.tmp
+*.temp
+*.log
+*.bak
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
